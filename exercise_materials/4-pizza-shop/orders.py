@@ -3,11 +3,11 @@ from itertools import count
 
 class Pizza:
     # Static variable to hold valid sizes so it doesn't need to be redefined for each instance
-    __sizes = ["Small", "Medium", "Large", "Extra-large"]
-    toppings = ["Mushroom", "Pepperoni", "Green Peppers", "Olives", "Chives", "Bacon", "Pineapple", "Sausage", "Onions", "Spinach"]
-    premium_toppings = ["Truffle Oil", "Prosciutto", "Artichoke Hearts", "Sun-dried Tomatoes", "Feta Cheese", "Goat Cheese", "Smoked Salmon", "Lobster", "Caviar"]
+    __sizes: list[str] = ["Small", "Medium", "Large", "Extra-large"]
+    toppings: list[str] = ["Mushroom", "Pepperoni", "Green Peppers", "Olives", "Chives", "Bacon", "Pineapple", "Sausage", "Onions", "Spinach"]
+    premium_toppings: list[str] = ["Truffle Oil", "Prosciutto", "Artichoke Hearts", "Sun-dried Tomatoes", "Feta Cheese", "Goat Cheese", "Smoked Salmon", "Lobster", "Caviar"]
     
-    def __init__(self, toppings: list, size:str="Medium"):    
+    def __init__(self, toppings: list[str] | None=None, size:str="Medium"):    
         size = size.title()  # Normalize size input to title case
     
         # Validate size
@@ -15,6 +15,10 @@ class Pizza:
             self.__size = size
         else:
             raise ValueError(f"Invalid size: {size}. Valid sizes are: {Pizza.__sizes}")
+        
+        #  If list is none, set it to empty list
+        if toppings is None:
+            toppings = []
         
         # Set correct text format for toppings
         toppings = [topping.title() for topping in toppings]
@@ -29,10 +33,10 @@ class Pizza:
     def display(self):
          print(f"{self.__size}_Pizza with {', '.join(self.toppings)} toppings")
 
-    def get_size(self):
+    def get_size(self) -> str:
         return self.__size
     
-    def set_size(self, new_size):
+    def set_size(self, new_size: str) -> bool:
         # Set correct text format
         new_size = new_size.title()
         # Validate if new size in the list
@@ -42,29 +46,45 @@ class Pizza:
         
         return False
     
-    def get_num_toppings(self):
+    def get_num_toppings(self) -> int:
         return len(self.toppings)
     
-    def add_topping(self, new_topping):
+    def add_topping(self, new_topping: str) -> bool:
         # Set correct text format
         new_topping = new_topping.title()
         
         if new_topping in Pizza.toppings or new_topping in Pizza.premium_toppings:
             self.toppings.append(new_topping)
             return True
-        else:
-            raise ValueError(f"Invalid topping: {new_topping}. Valid toppings are: {Pizza.toppings + Pizza.premium_toppings}")
+
+        return False
+            
         
-    def remove_topping(self, to_be_removed):
+    def remove_topping(self, to_be_removed: str) -> bool:
         # Correct format
         to_be_removed = to_be_removed.title()
         
         if to_be_removed in self.toppings:
             self.toppings.remove(to_be_removed)
             return True
-        else:
-            return False
         
+        return False
+        
+    @classmethod
+    def get_sizes(cls) -> list[str]:
+        return Pizza.__sizes
+    
+    @classmethod
+    def validate_size(cls, size:str) -> bool:
+        if size.title() in Pizza.__sizes:
+            return True
+        
+        return False
+    
+    @classmethod
+    def get_toppings(cls) -> str:
+        return f"Basic: {Pizza.toppings} \n Premium: {Pizza.premium_toppings}"
+     
 if __name__  == "__main__":  
     pizza1 = Pizza(["pepperoni", "green peppers","mushroom", "Olives", "Chives"], "large")
     pizza1.display()
@@ -85,3 +105,8 @@ if __name__  == "__main__":
     except ValueError as e:
         print(e)
         
+    
+    # Create dictionary of toppings in Pizza
+    # Add new size to list of static sizes in Pizza
+    
+    
