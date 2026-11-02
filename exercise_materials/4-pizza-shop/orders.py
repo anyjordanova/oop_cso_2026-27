@@ -30,7 +30,7 @@ class Pizza:
             else:
                 self.toppings = toppings
         
-    def display(self):
+    def display(self) -> None:
          print(f"{self.__size}_Pizza with {', '.join(self.toppings)} toppings")
 
     def get_size(self) -> str:
