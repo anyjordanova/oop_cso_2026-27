@@ -1,3 +1,4 @@
+from types import NotImplementedType
 class Person:
 
     # Constructor
@@ -15,6 +16,27 @@ class Person:
         else:
             print(f"Name: {self.first_name.upper()} {self.last_name.upper()}")
         print(f"Age: {self.age}")
+        
+    # Check if two persons are equal based on their first name, last name, age and is_left attributes
+    def __eq__(self, other) -> bool | NotImplementedType:
+        if not isinstance(other, Person):
+            return NotImplemented
+        
+        return (self.first_name == other.first_name and
+                self.last_name == other.last_name and
+                self.age == other.age and 
+                self.is_left == other.is_left)
+    
+    # Not equal
+    def __ne__(self, other) -> bool | NotImplementedType:
+        if not isinstance(other, Person):
+            return NotImplemented
+        
+        return not self == other
+    
+    def __str__(self) -> str:
+        return f"Person(first_name={self.first_name}, last_name={self.last_name}, age={self.age}, is_left={self.is_left})"
+        
 
 class Employee:
     

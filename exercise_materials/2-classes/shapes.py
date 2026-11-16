@@ -1,3 +1,4 @@
+from types import NotImplementedType
 class Rectangle:
     # length = 10
     # width = 5
@@ -14,6 +15,22 @@ class Rectangle:
     def calc_area(self):
         return self.length * self.width
 
+    # Eq 
+    def __eq__(self, other) -> bool | NotImplementedType:
+        if not isinstance(other, Rectangle):
+            return NotImplemented
+        
+        return (self.length == other.length and
+                self.width == other.width and
+                self.colour == other.colour)
+
+    # Not equal
+    def __ne__(self, other) -> bool | NotImplementedType:
+        if not isinstance(other, Rectangle):
+            return NotImplemented
+        
+        return not self == other
+        
 
 if __name__ == "__main__":
     rect1 = Rectangle()
