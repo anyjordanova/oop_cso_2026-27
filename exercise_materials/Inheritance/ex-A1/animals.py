@@ -40,7 +40,7 @@ class Animal:
 
 
 class Dog(Animal):
-    stored_breeds = []
+    stored_breeds = ["labrador"]
 
     def __init__(self, date_of_birth: date, weight: float, breed: str, name: str | None = None,
                  personality: str | None = None):
