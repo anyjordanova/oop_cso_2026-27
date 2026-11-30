@@ -27,17 +27,17 @@ class Person:
 class Student(Person):
     _valid_courses = ["Math", "Science", "History", "English", "Geography", "Art", "Music", "PE", "Physics",
                       "Chemistry"]
-    _student_count = 0
+    _student_count = 1
     _student_course_year = 1
 
     def __init__(self, name: str, dob: date, course_name: str = _valid_courses[0],
                  course_year: int = _student_course_year) -> None:
         super().__init__(name, dob)
 
+        # Assign student number
+        self.__student_num = Student._student_count
         # Update student count
         Student._student_count += 1
-
-        self.__student_num = Student._student_count
 
         # Validate course name
         if course_name not in Student._valid_courses:
@@ -51,6 +51,13 @@ class Student(Person):
         else:
             self.__course_year = course_year
 
+    @staticmethod
+    def get_valid_courses(new_course) -> list[str]:
+        return Student._valid_courses
+    
+    @staticmethod
+    def add_course() -> bool:
+        pass
 
 if __name__ == "__main__":
     p1 = Person("John", date(1990, 5, 15))
