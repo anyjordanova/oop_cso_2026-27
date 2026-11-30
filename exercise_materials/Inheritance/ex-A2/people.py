@@ -52,12 +52,19 @@ class Student(Person):
             self.__course_year = course_year
 
     @staticmethod
-    def get_valid_courses(new_course) -> list[str]:
-        return Student._valid_courses
+    def get_valid_courses() -> list[str]:
+        return list(Student._valid_courses)
     
     @staticmethod
-    def add_course() -> bool:
-        pass
+    def add_course(new_course) -> bool:
+        if new_course.lower() not in Student._valid_courses:
+            Student._valid_courses.append(new_course.lower())
+            print(f"Course {new_course} added.")
+            return True
+        print(f"Course {new_course} already present in the list.")
+        return False
+        
+        
 
 if __name__ == "__main__":
     p1 = Person("John", date(1990, 5, 15))
